@@ -1,0 +1,34 @@
+// アイコンだけのボタン
+// DOM 契約: <button data-part="icon-button" aria-label="…"> 押した状態は aria-pressed="true"
+
+@mixin styles {
+  [data-part='icon-button'] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--sh-size-icon-btn);
+    height: var(--sh-size-icon-btn);
+    border-radius: var(--sh-radius);
+    color: var(--sh-icon);
+    transition:
+      background-color var(--sh-dur) var(--sh-ease),
+      color var(--sh-dur),
+      transform var(--sh-dur) var(--sh-ease);
+
+    // ホバーは無彩色、押した状態は水色（区別できるように分ける）
+    &:hover {
+      background: var(--sh-bg-hover);
+      color: var(--sh-ink);
+    }
+
+    &:active {
+      transform: scale(.94);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--sh-accent-bg);
+      color: var(--sh-accent);
+    }
+  }
+}

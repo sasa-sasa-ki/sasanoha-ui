@@ -1,0 +1,44 @@
+// 土台：テーマのルート直下に置く共通の規則
+// DOM 契約: なし（テーマのルート要素そのものに効く）
+
+@mixin styles {
+  background: var(--sh-bg-base);
+  color: var(--sh-ink);
+  font: var(--sh-fs-md) / var(--sh-lh) var(--sh-font);
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  // 部品になったボタンだけ、ブラウザ既定の見た目を外す（:where で詳細度 0 にし、利用側の上書きを妨げない）
+  :where(button[data-part]) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sh-focus);
+    outline-offset: -2px;
+  }
+
+  a {
+    color: var(--sh-accent);
+
+    &:hover {
+      color: var(--sh-accent-strong);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::after {
+      transition: none !important;
+    }
+  }
+}

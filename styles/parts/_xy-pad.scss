@@ -1,0 +1,62 @@
+// 2 つの値を同時に動かす平面（声質マップ）
+// DOM 契約:
+//   data-part="xy-pad"
+//     data-part="xy-axis"   軸の端の文字（位置は style で与える）
+//     data-part="xy-ref"    基準の点（元の声）
+//     data-part="xy-thumb"  現在値の点（left / top は動作側が % で与える）
+//   ポインター専用の補助入力。同じ値はつまみでもキーボード操作できるようにしておく。
+
+@mixin styles {
+  [data-part='xy-pad'] {
+    position: relative;
+    height: 168px;
+    overflow: hidden;
+    background: var(--sh-bg-base);
+    border: var(--sh-border-inner) solid var(--sh-line);
+    cursor: crosshair;
+    touch-action: none;
+
+    // 中心の十字
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: var(--sh-bg-hover);
+    }
+
+    &::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+    &::after { top: 50%; left: 0; right: 0; height: 1px; }
+  }
+
+  [data-part='xy-axis'] {
+    position: absolute;
+    z-index: 1;
+    padding: 0 2px;
+    background: var(--sh-bg-base);
+    font-size: var(--sh-fs-xs);
+    color: var(--sh-muted);
+  }
+
+  [data-part='xy-ref'],
+  [data-part='xy-thumb'] {
+    position: absolute;
+    z-index: 2;
+    border-radius: 50%;
+    translate: -50% -50%; // 点の中心を left / top に合わせる
+  }
+
+  [data-part='xy-ref'] {
+    width: 10px;
+    height: 10px;
+    border: 1.5px dashed var(--sh-ref);
+  }
+
+  // 影ではなく 1px の輪で地から浮かせる
+  [data-part='xy-thumb'] {
+    width: 14px;
+    height: 14px;
+    background: var(--sh-accent);
+    border: 2px solid var(--sh-bg-base);
+    box-shadow: 0 0 0 1px var(--sh-accent);
+  }
+}

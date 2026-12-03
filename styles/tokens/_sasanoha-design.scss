@@ -1,0 +1,106 @@
+// sasanoha-design の値（デザイントークン）
+//
+// 値の正はこの Sass map に一つだけ置き、CSS カスタムプロパティ `--sh-*` として書き出す。
+// 部品の SCSS は値を直接書かず、必ず var(--sh-*) を参照する。
+// 由来: 美術室 templates/sasanoha-design/v1 の tokens.css と、v2（sasanoha-voice の声質調整画面）で足した値。
+
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+$surface: (
+  'bg-outer': #0d1013,   // アプリの外側
+  'bg-base': #15191c,    // 編集面
+  'bg-panel': #1c2226,   // サイドバー・ツールバー・パネル
+  'bg-raised': #252d33,  // ステータスバー・行のホバー・つまみの頭
+  'bg-hover': #2c363d,   // アイコンボタンのホバー・つまみの軌道
+  'bg-sunken': #0f1316,  // 凹んだ面
+  'bg-graph': #111518,   // グラフの地（v2 で追加）
+  'grid': #222a2f,       // グラフの目盛り線（v2 で追加）
+  'line': #455159,       // 領域の境界と入力欄の枠
+  'line-soft': #2c353b,  // 行の区切り
+);
+
+$ink: (
+  'ink': #e4e9ec,        // 本文
+  'ink-2': #c3ced4,      // 一覧の行・二番手の文字
+  'muted': #90a0aa,      // ラベル・目盛り
+  'icon': #aebbc2,       // アイコンの通常色
+  'ref': #6b7c86,        // 比較の基準（元の声）を描く破線と点（v2 で追加）
+);
+
+// 製品で差し替えてよい値
+$accent: (
+  'accent': #82b7d6,
+  'accent-strong': #a9d3ea,
+  'accent-bg': #243e4c,
+  'accent-line': #4f86a5,
+  'focus': #8bbdd8,
+  'series-1': #82b7d6,
+  'series-2': #7fd1c7,   // 歌声・録音・音程カーブ
+  'series-3': #9aa9e6,
+  'series-4': #c7d3da,
+  'series-off': #5f6d75,
+);
+
+// 状態の色。必ず文字か形を添え、色だけで意味を伝えない
+$state: (
+  'ok': #78c19c,
+  'warn': #d9a65e,
+  'danger': #e07a7a,
+  'on-state': #15191c,
+);
+
+$type: (
+  'font': "'Noto Sans JP', 'Noto Sans CJK JP', sans-serif",
+  'mono': "'JetBrains Mono', 'Cascadia Code', Consolas, monospace",
+  'fs-xs': 10px,
+  'fs-sm': 11px,
+  'fs-md': 12px,
+  'fs-lg': 13px,
+  'fs-xl': 16px,
+  'lh': 1.5,
+);
+
+$shape: (
+  'border-region': 2px,
+  'border-inner': 1px,
+  'radius': 2px,
+  'radius-sm': 1px,
+  'size-icon-btn': 28px,
+  'h-row': 22px,
+  'h-tab': 34px,
+  'h-control': 24px,
+  'size-knob': 52px,
+);
+
+$motion: (
+  'ease': cubic-bezier(.12, .87, .3, 1.08),
+  'dur': 120ms,
+  'dur-tip': 110ms,
+);
+
+// 複数の map を順に合わせる（後の map が優先）
+@function -merge($maps...) {
+  $result: ();
+  @each $map in $maps {
+    $result: map.merge($result, $map);
+  }
+
+  @return $result;
+}
+
+$tokens: -merge($surface, $ink, $accent, $state, $type, $shape, $motion);
+
+// 書き出し。テーマのルート要素の中で @include する
+@mixin custom-properties($overrides: ()) {
+  color-scheme: dark;
+
+  @each $name, $value in map.merge($tokens, $overrides) {
+    @if meta.type-of($value) == 'string' {
+      --sh-#{$name}: #{string.unquote($value)};
+    } @else {
+      --sh-#{$name}: #{$value};
+    }
+  }
+}

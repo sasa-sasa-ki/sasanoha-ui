@@ -1,0 +1,33 @@
+// デザイン集合: sasanoha-design
+//
+// 濃色＋水色の作業画面。値（tokens）と部品（parts）をまとめて、テーマのルート属性の内側に展開する。
+//   <div data-sasanoha-theme="sasanoha-design"> … </div>
+//
+// 別のデザイン集合を作るときは、このファイルを写して
+//   1. 使う部品の @include を選ぶ
+//   2. custom-properties に $overrides を渡して製品の色に替える
+// の 2 点だけを変える。部品の SCSS と、コンポーネントの DOM は変えない。
+
+@use '../tokens/sasanoha-design' as tokens;
+@use '../parts/base';
+@use '../parts/icon-button';
+@use '../parts/tooltip';
+@use '../parts/tabs';
+@use '../parts/tree';
+@use '../parts/segmented';
+@use '../parts/knob';
+@use '../parts/graph';
+@use '../parts/xy-pad';
+
+[data-sasanoha-theme='sasanoha-design'] {
+  @include tokens.custom-properties;
+  @include base.styles;
+  @include icon-button.styles;
+  @include tooltip.styles;
+  @include tabs.styles;
+  @include tree.styles;
+  @include segmented.styles;
+  @include knob.styles;
+  @include graph.styles;
+  @include xy-pad.styles;
+}

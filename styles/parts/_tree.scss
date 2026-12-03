@@ -1,0 +1,51 @@
+// エクスプローラーの行（ファイルの木）
+// DOM 契約: data-part="tree" > data-part="tree-item"
+//   深さ: style="--depth: 1"  種類: data-kind="folder | wav | json | vois"
+//   開いている行: aria-current="true"  未保存: 行の中の data-part="tree-mark"
+
+@mixin styles {
+  [data-part='tree'] {
+    overflow: auto;
+  }
+
+  [data-part='tree-item'] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: var(--sh-h-row);
+    padding: 0 8px 0 calc(8px + var(--depth, 0) * 16px);
+    text-align: left;
+    font-size: var(--sh-fs-md);
+    color: var(--sh-ink-2);
+    white-space: nowrap;
+    border-left: 2px solid transparent;
+
+    &:hover {
+      background: var(--sh-bg-raised);
+      color: var(--sh-ink);
+    }
+
+    &[aria-current='true'] {
+      background: var(--sh-accent-bg);
+      color: var(--sh-ink);
+      border-left-color: var(--sh-accent);
+    }
+
+    &[data-kind='folder'] {
+      font-weight: 700;
+    }
+
+    // 種類はアイコンの形と色の両方で区別する
+    &[data-kind='folder'] svg { color: var(--sh-muted); }
+    &[data-kind='wav'] svg { color: var(--sh-series-2); }
+    &[data-kind='json'] svg { color: var(--sh-ink-2); }
+    &[data-kind='vois'] svg { color: var(--sh-accent); }
+  }
+
+  [data-part='tree-mark'] {
+    margin-left: auto;
+    font: 700 var(--sh-fs-xs) var(--sh-mono);
+    color: var(--sh-warn);
+  }
+}

@@ -1,0 +1,30 @@
+// 二つ以上から一つを選ぶ切り替え（例: 元の声 ／ 調整後）
+// DOM 契約: data-part="segmented"[role=group] > button data-part="segmented-item"[aria-pressed]
+
+@mixin styles {
+  [data-part='segmented'] {
+    display: flex;
+    width: max-content;
+    padding: 1px;
+    border: var(--sh-border-inner) solid var(--sh-line);
+    border-radius: var(--sh-radius);
+  }
+
+  [data-part='segmented-item'] {
+    height: 22px;
+    padding: 0 10px;
+    border-radius: var(--sh-radius-sm);
+    font-size: var(--sh-fs-sm);
+    font-weight: 700;
+    color: var(--sh-muted);
+
+    &:hover {
+      color: var(--sh-ink);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--sh-accent-bg);
+      color: var(--sh-accent);
+    }
+  }
+}

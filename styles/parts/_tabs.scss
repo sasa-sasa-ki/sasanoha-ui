@@ -1,0 +1,46 @@
+// タブ（エディターのタブ型）
+// DOM 契約: data-part="tabs" > data-part="tab-list"[role=tablist] > data-part="tab"[role=tab][aria-selected]
+//          data-part="tab-panel"[role=tabpanel]
+//          未保存の印は tab の中の data-part="tab-mark"
+
+@mixin styles {
+  [data-part='tab-list'] {
+    height: var(--sh-h-tab);
+    display: flex;
+    background: var(--sh-bg-panel);
+    border-bottom: var(--sh-border-inner) solid var(--sh-line);
+  }
+
+  [data-part='tab'] {
+    height: var(--sh-h-tab);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    color: var(--sh-muted);
+    white-space: nowrap;
+    border-top: 2px solid transparent;
+    border-right: var(--sh-border-inner) solid var(--sh-line);
+
+    &:hover {
+      color: var(--sh-ink);
+    }
+
+    // 選んでいるタブは編集面と同じ地にして、上辺に水色の線を引く
+    &[aria-selected='true'] {
+      background: var(--sh-bg-base);
+      color: var(--sh-ink);
+      border-top-color: var(--sh-accent);
+    }
+  }
+
+  [data-part='tab-mark'] {
+    width: 12px;
+    color: var(--sh-warn);
+    font-size: var(--sh-fs-xs);
+  }
+
+  [data-part='tab-panel'] {
+    background: var(--sh-bg-base);
+  }
+}

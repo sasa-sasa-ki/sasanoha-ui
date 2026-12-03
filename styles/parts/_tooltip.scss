@@ -1,0 +1,57 @@
+// 短い説明（ホバーとキーボードのフォーカスで出す）
+// DOM 契約: 任意の要素に data-tip="説明"。向きは data-tip-side="right | left"（省略時は下）
+
+@mixin styles {
+  [data-tip] {
+    position: relative;
+
+    &::after {
+      content: attr(data-tip);
+      position: absolute;
+      z-index: 40;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translate(-50%, -3px);
+      padding: 4px 7px;
+      border-radius: var(--sh-radius);
+      background: var(--sh-ink);
+      color: var(--sh-bg-base);
+      font: 500 var(--sh-fs-sm) / 1.4 var(--sh-font);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--sh-dur-tip), transform var(--sh-dur-tip);
+    }
+
+    &:hover::after,
+    &:focus-visible::after,
+    &:has(:focus-visible)::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  [data-tip-side='right']::after {
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translate(-3px, -50%);
+  }
+
+  [data-tip-side='right']:hover::after,
+  [data-tip-side='right']:focus-visible::after {
+    transform: translate(0, -50%);
+  }
+
+  [data-tip-side='left']::after {
+    left: auto;
+    right: 0;
+    transform: translate(0, -3px);
+  }
+
+  [data-tip-side='left']:hover::after,
+  [data-tip-side='left']:focus-visible::after {
+    transform: translate(0, 0);
+  }
+}

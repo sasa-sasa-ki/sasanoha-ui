@@ -1,0 +1,106 @@
+// つまみ（回転式の数値入力）
+// DOM 契約:
+//   data-part="knob"[data-state="default | changed | out-of-range"]
+//     data-part="knob-dial"            ドラッグを受ける円（data-tip で項目の意味を出してよい）
+//       svg > data-part="knob-track"   軌道の弧
+//             data-part="knob-range"   値の弧
+//             data-part="knob-cap"     頭の円
+//             data-part="knob-needle"  指針
+//       input[type=range] data-part="knob-input"  キーボード・読み上げ用（見た目は隠す）
+//     data-part="knob-value"           値の文字
+//     data-part="knob-label"           項目名
+// 弧と指針の座標は動作側（Core）が計算する。SCSS は色・太さ・状態の見た目だけを受け持つ。
+
+@mixin styles {
+  [data-part='knob'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 60px;
+  }
+
+  [data-part='knob-dial'] {
+    position: relative;
+    width: var(--sh-size-knob);
+    height: var(--sh-size-knob);
+    border-radius: 50%;
+    cursor: ns-resize;
+    touch-action: none; // 縦ドラッグで画面がスクロールしないようにする
+
+    // 隠した range 入力にフォーカスが来たら、円の外側に枠を出す
+    &:has([data-part='knob-input']:focus-visible) {
+      outline: 2px solid var(--sh-focus);
+      outline-offset: 2px;
+    }
+
+    &:hover [data-part='knob-cap'] {
+      stroke: var(--sh-ref);
+    }
+  }
+
+  [data-part='knob-track'],
+  [data-part='knob-range'] {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  [data-part='knob-track'] {
+    stroke: var(--sh-bg-hover);
+  }
+
+  [data-part='knob-range'] {
+    stroke: var(--sh-accent);
+  }
+
+  [data-part='knob-cap'] {
+    fill: var(--sh-bg-raised);
+    stroke: var(--sh-line);
+    stroke-width: 1;
+    transition: stroke var(--sh-dur);
+  }
+
+  [data-part='knob-needle'] {
+    stroke: var(--sh-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  [data-part='knob-input'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  [data-part='knob-value'] {
+    font: 500 var(--sh-fs-sm) var(--sh-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--sh-muted);
+    white-space: nowrap;
+  }
+
+  [data-part='knob-label'] {
+    font-size: var(--sh-fs-sm);
+    color: var(--sh-muted);
+    white-space: nowrap;
+  }
+
+  // 状態：初期値のままは補助文字色、変更済みは文字色、安全域外は注意色
+  [data-part='knob'][data-state='changed'] [data-part='knob-value'] {
+    color: var(--sh-ink);
+  }
+
+  [data-part='knob'][data-state='out-of-range'] {
+    [data-part='knob-value'] {
+      color: var(--sh-warn);
+    }
+
+    [data-part='knob-range'] {
+      stroke: var(--sh-warn);
+    }
+  }
+}
